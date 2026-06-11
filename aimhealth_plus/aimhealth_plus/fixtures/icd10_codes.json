@@ -1,0 +1,182 @@
+[
+  {
+    "doctype": "Codification Table",
+    "medical_code": "J06.9",
+    "description": "Acute upper respiratory infection, unspecified",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "J18.9",
+    "description": "Pneumonia, unspecified organism",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "A09",
+    "description": "Infectious gastroenteritis and colitis, unspecified",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "I10",
+    "description": "Essential (primary) hypertension",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "E11.9",
+    "description": "Type 2 diabetes mellitus without complications",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "E11.65",
+    "description": "Type 2 diabetes mellitus with hyperglycemia",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "K21.0",
+    "description": "Gastro-esophageal reflux disease with esophagitis",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "N39.0",
+    "description": "Urinary tract infection, site not specified",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "J45.9",
+    "description": "Asthma, unspecified",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "M54.5",
+    "description": "Low back pain",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "R50.9",
+    "description": "Fever, unspecified",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "R51",
+    "description": "Headache",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "R10.4",
+    "description": "Other and unspecified abdominal pain",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "J02.9",
+    "description": "Acute pharyngitis, unspecified",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "B34.9",
+    "description": "Viral infection, unspecified",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "K29.7",
+    "description": "Gastritis, unspecified",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "L30.9",
+    "description": "Dermatitis, unspecified",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "H10.9",
+    "description": "Conjunctivitis, unspecified",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "B82.9",
+    "description": "Intestinal parasitism, unspecified",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "J00",
+    "description": "Acute nasopharyngitis (common cold)",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "E78.5",
+    "description": "Hyperlipidemia, unspecified",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "E03.9",
+    "description": "Hypothyroidism, unspecified",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "D50.9",
+    "description": "Iron deficiency anemia, unspecified",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "A90",
+    "description": "Dengue fever (classical dengue)",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "A91",
+    "description": "Dengue hemorrhagic fever",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "A01.0",
+    "description": "Typhoid fever",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "A15.0",
+    "description": "Tuberculosis of lung",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "O80",
+    "description": "Single spontaneous delivery",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "O82",
+    "description": "Encounter for cesarean delivery without indication",
+    "medical_code_standard": "ICD-10"
+  },
+  {
+    "doctype": "Codification Table",
+    "medical_code": "S06.0",
+    "description": "Concussion",
+    "medical_code_standard": "ICD-10"
+  }
+]

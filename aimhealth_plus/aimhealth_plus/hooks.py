@@ -22,10 +22,17 @@ app_include_css = "/assets/aimhealth_plus/css/aimhealth.css"
 app_include_js = "/assets/aimhealth_plus/js/aimhealth.js"
 
 # ──────────────────────────────────────────────────
-# Website / Portal
+# DocType Client Scripts
 # ──────────────────────────────────────────────────
-# website_generators = []
-# home_page = "login"
+doctype_js = {
+    "Patient Encounter": "public/js/patient_encounter.js",
+    "Sales Invoice": "public/js/sales_invoice.js",
+}
+
+# ──────────────────────────────────────────────────
+# Post-Install Hook
+# ──────────────────────────────────────────────────
+after_install = "aimhealth_plus.setup.install.after_install"
 
 # ──────────────────────────────────────────────────
 # Fixtures
@@ -58,14 +65,12 @@ fixtures = [
 # ──────────────────────────────────────────────────
 # DocType Events (Hooks)
 # ──────────────────────────────────────────────────
-# doc_events = {
-#     "Patient Encounter": {
-#         "on_submit": "aimhealth_plus.billing.triggers.create_invoice_from_encounter",
-#     },
-#     "Inpatient Record": {
-#         "on_update": "aimhealth_plus.inpatient.events.handle_admission_update",
-#     },
-# }
+doc_events = {
+    "Patient Encounter": {
+        "validate": "aimhealth_plus.overrides.patient_encounter.validate_encounter",
+        "on_submit": "aimhealth_plus.overrides.patient_encounter.on_submit_encounter",
+    },
+}
 
 # ──────────────────────────────────────────────────
 # Scheduled Tasks
@@ -85,13 +90,6 @@ fixtures = [
 # jinja = {
 #     "methods": [],
 #     "filters": [],
-# }
-
-# ──────────────────────────────────────────────────
-# Override DocType Classes
-# ──────────────────────────────────────────────────
-# override_doctype_class = {
-#     "Patient Encounter": "aimhealth_plus.overrides.patient_encounter.AimHealthEncounter",
 # }
 
 # ──────────────────────────────────────────────────

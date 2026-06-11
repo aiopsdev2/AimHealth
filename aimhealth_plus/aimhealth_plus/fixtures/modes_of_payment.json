@@ -1,0 +1,26 @@
+[
+  {
+    "doctype": "Mode of Payment",
+    "mode_of_payment": "Cash",
+    "type": "Cash",
+    "enabled": 1
+  },
+  {
+    "doctype": "Mode of Payment",
+    "mode_of_payment": "PhilHealth",
+    "type": "General",
+    "enabled": 1
+  },
+  {
+    "doctype": "Mode of Payment",
+    "mode_of_payment": "HMO",
+    "type": "General",
+    "enabled": 1
+  },
+  {
+    "doctype": "Mode of Payment",
+    "mode_of_payment": "Bank Transfer",
+    "type": "Bank",
+    "enabled": 1
+  }
+]

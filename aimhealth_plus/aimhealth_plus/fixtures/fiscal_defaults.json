@@ -1,0 +1,28 @@
+[
+  {
+    "doctype": "Payment Terms Template",
+    "template_name": "Due on Receipt - OPD",
+    "terms": [
+      {
+        "payment_term_name": "Due on Receipt",
+        "invoice_portion": 100,
+        "credit_days_based_on": "Day(s) after invoice date",
+        "credit_days": 0,
+        "description": "Full payment due immediately upon receipt for outpatient services."
+      }
+    ]
+  },
+  {
+    "doctype": "Payment Terms Template",
+    "template_name": "Net 30 - Insurance",
+    "terms": [
+      {
+        "payment_term_name": "Net 30",
+        "invoice_portion": 100,
+        "credit_days_based_on": "Day(s) after invoice date",
+        "credit_days": 30,
+        "description": "Payment due within 30 days for insurance/HMO claims."
+      }
+    ]
+  }
+]
