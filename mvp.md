@@ -1,9 +1,9 @@
 # AimHealth+ — Minimum Viable Product (MVP) Definition
 
-> **Version:** 1.0  
+> **Version:** 1.1  
 > **Date:** 2026-06-11  
 > **Derived From:** `AimHealth_Plus_Specification.md`, `agent/agent.md`  
-> **Status:** Draft — Awaiting Stakeholder Sign-off
+> **Status:** In Progress — Sprint 1 Foundation Complete
 
 ---
 
@@ -28,7 +28,7 @@ These constraints are inherited from the project's absolute directives and apply
 | :--- | :--- |
 | **100% Open Source** | No proprietary or closed-source library may be introduced. Every dependency must carry an OSI-approved license. |
 | **Local Execution & Data Sovereignty** | The system runs entirely on hospital-owned infrastructure. Zero paid external API calls. No cloud-dependent services. |
-| **Performance Isolation** | Analytical/aggregate queries must never lock the MariaDB transactional tables. Even in MVP, heavy reads go through Polars or are deferred. |
+| **Performance Isolation** | Analytical/aggregate queries must never lock the MariaDB transactional tables. Even in MVP, heavy reads go through Polars or are deferred. Polars is already declared in `requirements.txt`. |
 | **Frappe Ecosystem Purity** | All customizations are built as **custom Frappe apps** extending ERPNext/FrappeHealth — never forking or patching core. |
 
 ---
@@ -41,37 +41,46 @@ The MVP maps to **Phase 1** and a lightweight slice of **Phase 2** from the impl
 
 #### 3.1.1. Platform Deployment
 
-- [ ] Dockerized single-node deployment (Docker Compose) of:
-  - Frappe Framework (latest stable)
-  - ERPNext (latest stable)
-  - FrappeHealth (latest stable)
-  - MariaDB 10.11+
-  - Redis 7+
-- [ ] Automated `docker-compose.yml` with environment variable configuration.
-- [ ] Seed script for initial hospital hierarchy setup (Company, Cost Centers, Warehouses).
+- [x] Dockerized single-node deployment (Docker Compose) of:
+  - Frappe Framework v15 (pinned in `apps.json`)
+  - ERPNext v15 (pinned in `apps.json`)
+  - FrappeHealth v15 (pinned in `apps.json`)
+  - MariaDB 10.11
+  - Redis 7 Alpine (cache + queue)
+- [x] Automated `docker-compose.yml` with environment variable configuration (`.env.example` with 8 services: db, redis-cache, redis-queue, backend, frontend, websocket, queue-short, queue-long, scheduler).
+- [x] `build.ps1` PowerShell script to build custom Docker image from `frappe_docker` Containerfile.
+- [x] Seed data via Frappe JSON fixtures loaded through `bench migrate`.
 
 #### 3.1.2. Chart of Accounts & Financial Master Data
 
-- [ ] Localized Chart of Accounts template for a Philippine hospital context.
-- [ ] Default Fiscal Year, Cost Center tree (by department/ward), and Warehouse tree (Pharmacy, Central Supply, Blood Bank).
-- [ ] Currency, tax, and payment term defaults.
+- [x] Localized Chart of Accounts template for a Philippine hospital context (`fixtures/chart_of_accounts.json`).
+- [x] Cost Center tree by department/ward (`fixtures/cost_centers.json`).
+- [x] Warehouse tree: Pharmacy Warehouse, Central Supply, Laboratory Store, Blood Bank Store (`fixtures/warehouses.json` — 4 warehouses under root).
+- [ ] Default Fiscal Year, currency, tax, and payment term defaults.
 
 #### 3.1.3. Clinical Master Data
 
-- [ ] Medical Department configuration (Emergency, OPD, Surgery, OB-GYN, Pediatrics, Internal Medicine).
-- [ ] Healthcare Practitioner profiles linked to HR Employee records.
-- [ ] Service Unit hierarchy (OPD rooms → Wards → Beds) mapped to FrappeHealth's ADT model.
-- [ ] Clinical item catalog: Medications, Lab Test Templates, Procedure Templates.
+- [x] Medical Department configuration — 9 departments: Emergency Medicine, OPD, General Surgery, OB-GYN, Pediatrics, Internal Medicine, Laboratory, Pharmacy, Radiology (`fixtures/departments.json`).
+- [x] Healthcare Practitioner profiles — 7 practitioners: 3 physicians (Internal Medicine, Surgery, Pediatrics), 2 nurses (ER Triage, OPD Ward), 1 lab tech, 1 pharmacist (`fixtures/practitioners.json`).
+- [x] Service Unit hierarchy — 7 unit types (OPD Room, Emergency Bay, General Ward Bed @ ₱800, Private Room Bed @ ₱3,500, ICU Bed @ ₱8,000, Laboratory Station, Pharmacy Counter) with full bed assignments: OPD Wing (3 rooms), ER (2 bays), General Ward (5 beds), Private Rooms (3 beds), ICU (2 beds), Lab Wing, Pharmacy Window (`fixtures/service_units.json`).
+- [x] Clinical item catalog — 5 medications (Paracetamol, Amoxicillin, Metformin, Losartan, Omeprazole), 3 medical supplies (Syringe, Gauze, IV Set), 4 item groups (Medications, Medical Supplies, Laboratory Reagents, Clinical Services) (`fixtures/clinical_items.json`).
+- [x] Lab Test Templates (`fixtures/lab_test_templates.json`) and Procedure Templates (`fixtures/procedure_templates.json`).
 
 #### 3.1.4. User Roles & Workspace Configuration
 
-Three role-based workspaces, each with a customized Frappe Workspace layout:
+- [x] Three custom roles defined (`fixtures/roles.json`): AimHealth Nurse, AimHealth Physician, AimHealth Finance.
+- [x] Role-based permissions matrix (`fixtures/role_permissions.json`).
+- [x] Three Frappe Workspace JSON configs (`workspace/` directory):
 
-| Role | Workspace Focus |
-| :--- | :--- |
-| **Triage / Admissions Nurse** | Patient search, registration, queue management, vital signs entry. |
-| **Attending Physician** | Encounter form, diagnosis (ICD-10), prescriptions, lab orders, referral/discharge. |
-| **Billing / Finance Officer** | Invoice generation from encounters, payment entry, accounts receivable aging. |
+| Role | Workspace File | Focus |
+| :--- | :--- | :--- |
+| **Triage / Admissions Nurse** | `nurse_workspace.json` | Patient search, registration, queue management, vital signs entry. |
+| **Attending Physician** | `physician_workspace.json` | Encounter form, diagnosis (ICD-10), prescriptions, lab orders, referral/discharge. |
+| **Billing / Finance Officer** | `finance_workspace.json` | Invoice generation from encounters, payment entry, accounts receivable aging. |
+
+- [x] Global client-side enhancements (`public/js/aimhealth.js`): keyboard shortcuts (Ctrl+Shift+P/E/V), Philippine Peso formatter, clinical alert utility.
+- [x] Custom CSS design system (`public/css/aimhealth.css`).
+- [x] App hooks configured (`hooks.py`): fixture auto-loading, CSS/JS inclusion, scaffold for doc_events and scheduled tasks.
 
 ---
 
@@ -149,15 +158,17 @@ These items are architecturally planned but **will not ship** in the MVP release
 
 ## 5. Technical Deliverables
 
-| # | Deliverable | Format |
-| :--- | :--- | :--- |
-| 1 | `aimhealth_plus` custom Frappe app (clinical extensions) | Python/JS Frappe App |
-| 2 | `docker-compose.yml` + `.env.example` | Docker Compose |
-| 3 | Seed data fixtures (CoA, departments, roles, test patients) | JSON fixtures |
-| 4 | Workspace JSON exports (Nurse, Physician, Finance) | Frappe Workspace configs |
-| 5 | FHIR API route module | Python (Frappe API) |
-| 6 | Setup & deployment guide | Markdown (`INSTALL.md`) |
-| 7 | User acceptance test scripts | Markdown checklists |
+| # | Deliverable | Format | Status |
+| :--- | :--- | :--- | :--- |
+| 1 | `aimhealth_plus` custom Frappe app (clinical extensions) | Python/JS Frappe App | ✅ Scaffolded |
+| 2 | `docker-compose.yml` + `.env.example` + `build.ps1` | Docker Compose + PowerShell | ✅ Complete |
+| 3 | `apps.json` (ERPNext v15 + FrappeHealth v15 manifest) | JSON | ✅ Complete |
+| 4 | Seed data fixtures (11 files: CoA, cost centers, warehouses, departments, roles, permissions, practitioners, service units, clinical items, lab templates, procedure templates) | JSON fixtures | ✅ Complete |
+| 5 | Workspace JSON exports (Nurse, Physician, Finance) | Frappe Workspace configs | ✅ Complete |
+| 6 | Global UI assets (aimhealth.js, aimhealth.css) | JS/CSS | ✅ Complete |
+| 7 | FHIR API route module | Python (Frappe API) | ⬜ Sprint 4 |
+| 8 | Setup & deployment guide | Markdown (`INSTALL.md`) | ✅ Complete |
+| 9 | User acceptance test scripts | Markdown checklists | ⬜ Sprint 4 |
 
 ---
 
@@ -168,11 +179,16 @@ These items are architecturally planned but **will not ship** in the MVP release
 ### Sprint 1 — Environment & Foundation (Week 1–2)
 
 - [x] Finalize specification and MVP scope (this document).
-- [ ] Scaffold Docker Compose stack (Frappe + ERPNext + FrappeHealth).
-- [ ] Create `aimhealth_plus` custom Frappe app via `bench new-app`.
-- [ ] Configure Chart of Accounts, Fiscal Year, Cost Centers.
-- [ ] Set up clinical master data (departments, service units, practitioners).
-- [ ] Define custom roles and workspace layouts (Nurse, Physician, Finance).
+- [x] Scaffold Docker Compose stack — 8-service `docker-compose.yml` with health checks.
+- [x] Create `build.ps1` to build custom Docker image from `frappe_docker` Containerfile.
+- [x] Configure `apps.json` with ERPNext v15 + FrappeHealth v15.
+- [x] Create `aimhealth_plus` custom Frappe app with `hooks.py`, `modules.txt`, `patches.txt`.
+- [x] Configure Chart of Accounts (`fixtures/chart_of_accounts.json`), Cost Centers (`fixtures/cost_centers.json`).
+- [x] Set up clinical master data — departments (9), service units (7 types + full bed hierarchy), practitioners (7), clinical items (8 + 4 item groups), lab templates, procedure templates.
+- [x] Define custom roles (Nurse, Physician, Finance) with permissions and workspace layouts.
+- [x] Implement global UI assets — keyboard shortcuts, PHP formatter, clinical alerts, CSS design system.
+- [x] Write `INSTALL.md` deployment guide and `README.md`.
+- [ ] Fiscal Year, currency, tax, and payment term defaults (carried to Sprint 2).
 
 ### Sprint 2 — OPD Workflow (Week 3–4)
 
@@ -221,7 +237,7 @@ The MVP is considered **complete** when the following scenarios pass without man
 > Each workspace (Nurse, Physician, Finance) shows only the modules and actions relevant to that role. No user can access functions outside their permission set.
 
 ### AC-6: Zero External Dependencies
-> The entire system boots and operates from a single `docker-compose up -d` command with no outbound API calls required.
+> The entire system boots and operates from `build.ps1` + `docker compose up -d` with no outbound API calls required post-build.
 
 ### AC-7: FHIR Stub
 > `GET /api/fhir/Patient/{id}` and `GET /api/fhir/Encounter/{id}` return valid FHIR R4 JSON bundles.
@@ -247,9 +263,9 @@ The MVP is considered **complete** when the following scenarios pass without man
 | CPU | 4 cores (x86_64) | 8 cores |
 | RAM | 8 GB | 16 GB |
 | Storage | 100 GB SSD | 256 GB NVMe |
-| OS | Ubuntu 22.04 LTS / Debian 12 | Ubuntu 24.04 LTS |
+| OS | Windows 10/11 with Docker Desktop | Ubuntu 22.04 LTS (production) |
 | Network | Gigabit Ethernet (LAN) | Gigabit + UPS-backed switch |
 
 ---
 
-> **Next Step:** Obtain stakeholder sign-off on this MVP scope, then proceed to Sprint 1 — Environment & Foundation.
+> **Sprint 1 Complete.** Proceed to Sprint 2 — OPD Workflow (Patient Registration customization, Encounter form, billing trigger, payment flow).

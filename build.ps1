@@ -29,12 +29,13 @@ Write-Host "[2/4] Preparing frappe_docker build context..." -ForegroundColor Yel
 
 $buildDir = Join-Path $PSScriptRoot "frappe_docker"
 if (-not (Test-Path $buildDir)) {
-    Write-Host "  Cloning frappe_docker repository..." -ForegroundColor Gray
-    git clone --depth 1 https://github.com/frappe/frappe_docker.git $buildDir
+    Write-Host "  Cloning frappe_docker repository (v3.2.0)..." -ForegroundColor Gray
+    git clone -b v3.2.0 --depth 1 https://github.com/frappe/frappe_docker.git $buildDir
 } else {
-    Write-Host "  frappe_docker already present, pulling latest..." -ForegroundColor Gray
+    Write-Host "  frappe_docker already present, ensuring v3.2.0..." -ForegroundColor Gray
     Push-Location $buildDir
-    git pull --ff-only
+    git fetch --tags
+    git checkout v3.2.0
     Pop-Location
 }
 
