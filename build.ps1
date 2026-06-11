@@ -39,8 +39,8 @@ if (-not (Test-Path $buildDir)) {
     Pop-Location
 }
 
-# Step 3: Encode apps.json to base64
-Write-Host "[3/4] Encoding apps.json..." -ForegroundColor Yellow
+# Step 3: Check apps.json
+Write-Host "[3/4] Checking apps.json..." -ForegroundColor Yellow
 
 $appsJsonPath = Join-Path $PSScriptRoot "apps.json"
 if (-not (Test-Path $appsJsonPath)) {
@@ -48,12 +48,7 @@ if (-not (Test-Path $appsJsonPath)) {
     exit 1
 }
 
-$appsJsonContent = Get-Content -Path $appsJsonPath -Raw
-$appsJsonBase64 = [Convert]::ToBase64String(
-    [System.Text.Encoding]::UTF8.GetBytes($appsJsonContent)
-)
-
-Write-Host "  apps.json encoded ($($appsJsonBase64.Length) chars)" -ForegroundColor Gray
+Write-Host "  apps.json found." -ForegroundColor Gray
 
 # Step 4: Build the custom image
 Write-Host "[4/4] Building Docker image: $Tag ..." -ForegroundColor Yellow
@@ -62,8 +57,8 @@ Write-Host ""
 
 $buildArgs = @(
     "build",
+    "--secret", "id=apps_json,src=$appsJsonPath",
     "--build-arg", "FRAPPE_BRANCH=$FrappeBranch",
-    "--build-arg", "APPS_JSON_BASE64=$appsJsonBase64",
     "--file", (Join-Path $buildDir "images\custom\Containerfile"),
     "--tag", $Tag
 )
