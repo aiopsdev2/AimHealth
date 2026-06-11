@@ -15,6 +15,7 @@ def after_install():
     """Main post-install entry point called via hooks.py."""
     _create_custom_fields()
     _set_fiscal_defaults()
+    _ensure_prerequisites()
     _create_consultation_fee_item()
     frappe.db.commit()
     frappe.msgprint("AimHealth+ setup completed successfully.", alert=True)
@@ -24,6 +25,30 @@ def _create_custom_fields():
     """Create Philippine-specific custom fields on Patient and Sales Invoice."""
     create_custom_fields(CUSTOM_FIELDS, update=True)
     frappe.logger().info("AimHealth+: Custom fields created/updated.")
+
+
+def _ensure_prerequisites():
+    """Ensure required Item Groups and UOMs exist."""
+    # Ensure UOM "Nos" exists
+    if not frappe.db.exists("UOM", "Nos"):
+        frappe.get_doc({
+            "doctype": "UOM",
+            "uom_name": "Nos",
+        }).insert(ignore_permissions=True)
+
+    # Ensure Clinical Services item group exists
+    groups = ["Medications", "Medical Supplies", "Laboratory Reagents", "Clinical Services"]
+    for group_name in groups:
+        if not frappe.db.exists("Item Group", group_name):
+            frappe.get_doc({
+                "doctype": "Item Group",
+                "item_group_name": group_name,
+                "parent_item_group": "All Item Groups",
+                "is_group": 0,
+            }).insert(ignore_permissions=True)
+
+    frappe.db.commit()
+    frappe.logger().info("AimHealth+: Prerequisites ensured.")
 
 
 def _set_fiscal_defaults():
@@ -68,16 +93,21 @@ def _create_consultation_fee_item():
     if frappe.db.exists("Item", item_code):
         return
 
-    frappe.get_doc({
-        "doctype": "Item",
-        "item_code": item_code,
-        "item_name": "OPD Consultation Fee",
-        "item_group": "Clinical Services",
-        "stock_uom": "Nos",
-        "is_stock_item": 0,
-        "is_sales_item": 1,
-        "standard_rate": 500,
-        "description": "Standard outpatient consultation fee.",
-    }).insert(ignore_permissions=True)
-
-    frappe.logger().info("AimHealth+: Consultation Fee item created.")
+    try:
+        frappe.get_doc({
+            "doctype": "Item",
+            "item_code": item_code,
+            "item_name": "OPD Consultation Fee",
+            "item_group": "Clinical Services",
+            "stock_uom": "Nos",
+            "is_stock_item": 0,
+            "is_sales_item": 1,
+            "standard_rate": 500,
+            "description": "Standard outpatient consultation fee.",
+        }).insert(ignore_permissions=True)
+        frappe.logger().info("AimHealth+: Consultation Fee item created.")
+    except Exception as e:
+        frappe.logger().warning(
+            f"AimHealth+: Could not create consultation fee item: {e}. "
+            "Run setup wizard first, then run bench migrate."
+        )
