@@ -1,0 +1,115 @@
+[
+  {
+    "doctype": "Item",
+    "item_code": "MED-PARA-500",
+    "item_name": "Paracetamol 500mg Tablet",
+    "item_group": "Medications",
+    "stock_uom": "Nos",
+    "is_stock_item": 1,
+    "default_warehouse": "Pharmacy Warehouse - AGH",
+    "standard_rate": 5,
+    "description": "Paracetamol (Acetaminophen) 500mg tablet for fever and pain relief.",
+    "brand": "Biogesic"
+  },
+  {
+    "doctype": "Item",
+    "item_code": "MED-AMOX-500",
+    "item_name": "Amoxicillin 500mg Capsule",
+    "item_group": "Medications",
+    "stock_uom": "Nos",
+    "is_stock_item": 1,
+    "default_warehouse": "Pharmacy Warehouse - AGH",
+    "standard_rate": 12,
+    "description": "Amoxicillin 500mg capsule, broad-spectrum antibiotic."
+  },
+  {
+    "doctype": "Item",
+    "item_code": "MED-METF-500",
+    "item_name": "Metformin 500mg Tablet",
+    "item_group": "Medications",
+    "stock_uom": "Nos",
+    "is_stock_item": 1,
+    "default_warehouse": "Pharmacy Warehouse - AGH",
+    "standard_rate": 8,
+    "description": "Metformin HCl 500mg tablet for Type 2 Diabetes management."
+  },
+  {
+    "doctype": "Item",
+    "item_code": "MED-LOSA-50",
+    "item_name": "Losartan 50mg Tablet",
+    "item_group": "Medications",
+    "stock_uom": "Nos",
+    "is_stock_item": 1,
+    "default_warehouse": "Pharmacy Warehouse - AGH",
+    "standard_rate": 15,
+    "description": "Losartan Potassium 50mg tablet for hypertension."
+  },
+  {
+    "doctype": "Item",
+    "item_code": "MED-OMEP-20",
+    "item_name": "Omeprazole 20mg Capsule",
+    "item_group": "Medications",
+    "stock_uom": "Nos",
+    "is_stock_item": 1,
+    "default_warehouse": "Pharmacy Warehouse - AGH",
+    "standard_rate": 10,
+    "description": "Omeprazole 20mg capsule, proton pump inhibitor for GERD."
+  },
+  {
+    "doctype": "Item",
+    "item_code": "SUP-SYRINGE-5ML",
+    "item_name": "Disposable Syringe 5mL",
+    "item_group": "Medical Supplies",
+    "stock_uom": "Nos",
+    "is_stock_item": 1,
+    "default_warehouse": "Central Supply - AGH",
+    "standard_rate": 15,
+    "description": "Sterile disposable syringe with needle, 5mL."
+  },
+  {
+    "doctype": "Item",
+    "item_code": "SUP-GAUZE-4X4",
+    "item_name": "Sterile Gauze Pad 4x4",
+    "item_group": "Medical Supplies",
+    "stock_uom": "Nos",
+    "is_stock_item": 1,
+    "default_warehouse": "Central Supply - AGH",
+    "standard_rate": 8,
+    "description": "Sterile gauze pad, 4x4 inches, individually wrapped."
+  },
+  {
+    "doctype": "Item",
+    "item_code": "SUP-IVSET-ADULT",
+    "item_name": "IV Infusion Set (Adult)",
+    "item_group": "Medical Supplies",
+    "stock_uom": "Nos",
+    "is_stock_item": 1,
+    "default_warehouse": "Central Supply - AGH",
+    "standard_rate": 45,
+    "description": "Adult IV infusion set with drip chamber and roller clamp."
+  },
+  {
+    "doctype": "Item Group",
+    "item_group_name": "Medications",
+    "parent_item_group": "All Item Groups",
+    "is_group": 0
+  },
+  {
+    "doctype": "Item Group",
+    "item_group_name": "Medical Supplies",
+    "parent_item_group": "All Item Groups",
+    "is_group": 0
+  },
+  {
+    "doctype": "Item Group",
+    "item_group_name": "Laboratory Reagents",
+    "parent_item_group": "All Item Groups",
+    "is_group": 0
+  },
+  {
+    "doctype": "Item Group",
+    "item_group_name": "Clinical Services",
+    "parent_item_group": "All Item Groups",
+    "is_group": 0
+  }
+]

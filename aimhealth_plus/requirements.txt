@@ -1,0 +1,4 @@
+# AimHealth+ Python Dependencies
+# Add any additional Python packages required by the app here
+frappe
+polars>=0.20.0

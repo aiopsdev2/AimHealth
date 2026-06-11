@@ -1,0 +1,110 @@
+{
+  "doctype": "Workspace",
+  "name": "AimHealth Nurse Station",
+  "module": "AimHealth Plus",
+  "label": "Nurse Station",
+  "title": "Nurse Station",
+  "icon": "health",
+  "category": "Modules",
+  "is_default": 0,
+  "for_user": "",
+  "restrict_to_domain": "",
+  "roles": [
+    { "role": "AimHealth Nurse" }
+  ],
+  "shortcuts": [
+    {
+      "label": "New Patient",
+      "type": "DocType",
+      "link_to": "Patient",
+      "icon": "user",
+      "color": "#0F4C81",
+      "doc_view": "New"
+    },
+    {
+      "label": "Today's Appointments",
+      "type": "DocType",
+      "link_to": "Patient Appointment",
+      "icon": "calendar",
+      "color": "#3B82F6",
+      "doc_view": "List"
+    },
+    {
+      "label": "Record Vital Signs",
+      "type": "DocType",
+      "link_to": "Vital Signs",
+      "icon": "activity",
+      "color": "#10B981",
+      "doc_view": "New"
+    },
+    {
+      "label": "Bed Occupancy",
+      "type": "DocType",
+      "link_to": "Healthcare Service Unit",
+      "icon": "home",
+      "color": "#F59E0B",
+      "doc_view": "List"
+    }
+  ],
+  "number_cards": [
+    {
+      "label": "Patients Waiting",
+      "type": "Document Count",
+      "document_type": "Patient Appointment",
+      "filters_json": "{\"status\": \"Open\", \"appointment_date\": [\"=\", \"Today\"]}",
+      "color": "#F59E0B"
+    },
+    {
+      "label": "Admitted Today",
+      "type": "Document Count",
+      "document_type": "Inpatient Record",
+      "filters_json": "{\"status\": \"Admitted\", \"admitted_datetime\": [\"Between\", [\"Today\", \"Today\"]]}",
+      "color": "#3B82F6"
+    },
+    {
+      "label": "Discharged Today",
+      "type": "Document Count",
+      "document_type": "Inpatient Record",
+      "filters_json": "{\"status\": \"Discharged\", \"discharge_date\": [\"=\", \"Today\"]}",
+      "color": "#10B981"
+    }
+  ],
+  "links": [
+    {
+      "type": "DocType",
+      "label": "Patient",
+      "link_to": "Patient",
+      "link_type": "DocType"
+    },
+    {
+      "type": "DocType",
+      "label": "Vital Signs",
+      "link_to": "Vital Signs",
+      "link_type": "DocType"
+    },
+    {
+      "type": "DocType",
+      "label": "Patient Appointment",
+      "link_to": "Patient Appointment",
+      "link_type": "DocType"
+    },
+    {
+      "type": "DocType",
+      "label": "Healthcare Service Unit",
+      "link_to": "Healthcare Service Unit",
+      "link_type": "DocType"
+    },
+    {
+      "type": "DocType",
+      "label": "Patient Encounter (Read-only)",
+      "link_to": "Patient Encounter",
+      "link_type": "DocType"
+    },
+    {
+      "type": "DocType",
+      "label": "Inpatient Record",
+      "link_to": "Inpatient Record",
+      "link_type": "DocType"
+    }
+  ]
+}

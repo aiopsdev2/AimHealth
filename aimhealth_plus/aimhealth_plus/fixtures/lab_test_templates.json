@@ -1,0 +1,126 @@
+[
+  {
+    "doctype": "Lab Test Template",
+    "lab_test_name": "Complete Blood Count (CBC)",
+    "lab_test_code": "LAB-CBC",
+    "lab_test_group": "Hematology",
+    "department": "Laboratory",
+    "lab_test_rate": 350,
+    "description": "Complete blood count including WBC, RBC, hemoglobin, hematocrit, and platelet count.",
+    "lab_test_template_type": "Grouped",
+    "normal_test_templates": [
+      {
+        "particular": "WBC (White Blood Cell)",
+        "normal_range": "4.5 - 11.0 x10^9/L"
+      },
+      {
+        "particular": "RBC (Red Blood Cell)",
+        "normal_range": "4.5 - 5.5 x10^12/L"
+      },
+      {
+        "particular": "Hemoglobin",
+        "normal_range": "12.0 - 17.5 g/dL"
+      },
+      {
+        "particular": "Hematocrit",
+        "normal_range": "36 - 50%"
+      },
+      {
+        "particular": "Platelet Count",
+        "normal_range": "150 - 400 x10^9/L"
+      }
+    ]
+  },
+  {
+    "doctype": "Lab Test Template",
+    "lab_test_name": "Urinalysis",
+    "lab_test_code": "LAB-UA",
+    "lab_test_group": "Clinical Microscopy",
+    "department": "Laboratory",
+    "lab_test_rate": 150,
+    "description": "Routine urinalysis including physical, chemical, and microscopic examination.",
+    "lab_test_template_type": "Grouped",
+    "normal_test_templates": [
+      {
+        "particular": "Color",
+        "normal_range": "Yellow"
+      },
+      {
+        "particular": "Transparency",
+        "normal_range": "Clear"
+      },
+      {
+        "particular": "pH",
+        "normal_range": "4.5 - 8.0"
+      },
+      {
+        "particular": "Specific Gravity",
+        "normal_range": "1.005 - 1.030"
+      },
+      {
+        "particular": "Protein",
+        "normal_range": "Negative"
+      },
+      {
+        "particular": "Glucose",
+        "normal_range": "Negative"
+      }
+    ]
+  },
+  {
+    "doctype": "Lab Test Template",
+    "lab_test_name": "Blood Chemistry Panel",
+    "lab_test_code": "LAB-CHEM",
+    "lab_test_group": "Clinical Chemistry",
+    "department": "Laboratory",
+    "lab_test_rate": 800,
+    "description": "Basic metabolic panel including FBS, BUN, creatinine, uric acid, cholesterol, and triglycerides.",
+    "lab_test_template_type": "Grouped",
+    "normal_test_templates": [
+      {
+        "particular": "Fasting Blood Sugar (FBS)",
+        "normal_range": "70 - 100 mg/dL"
+      },
+      {
+        "particular": "BUN (Blood Urea Nitrogen)",
+        "normal_range": "7 - 20 mg/dL"
+      },
+      {
+        "particular": "Creatinine",
+        "normal_range": "0.6 - 1.2 mg/dL"
+      },
+      {
+        "particular": "Uric Acid",
+        "normal_range": "3.5 - 7.2 mg/dL"
+      },
+      {
+        "particular": "Total Cholesterol",
+        "normal_range": "< 200 mg/dL"
+      },
+      {
+        "particular": "Triglycerides",
+        "normal_range": "< 150 mg/dL"
+      }
+    ]
+  },
+  {
+    "doctype": "Lab Test Template",
+    "lab_test_name": "Blood Typing (ABO/Rh)",
+    "lab_test_code": "LAB-BT",
+    "lab_test_group": "Blood Bank",
+    "department": "Laboratory",
+    "lab_test_rate": 250,
+    "description": "ABO blood group and Rh factor determination.",
+    "lab_test_template_type": "Single",
+    "normal_test_templates": [
+      {
+        "particular": "Blood Type",
+        "normal_range": "A/B/AB/O"
+      },
+      {
+        "particular": "Rh Factor",
+        "normal_range": "Positive/Negative"
+      }
+    ]
+  }
+]

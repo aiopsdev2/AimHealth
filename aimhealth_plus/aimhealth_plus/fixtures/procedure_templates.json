@@ -1,0 +1,48 @@
+[
+  {
+    "doctype": "Clinical Procedure Template",
+    "template": "Wound Suturing",
+    "description": "Suturing of open wounds using sterile technique. Includes local anesthesia, wound cleaning, suturing, and dressing.",
+    "medical_department": "Emergency Medicine",
+    "rate": 1500,
+    "is_billable": 1,
+    "consume_stock": 1,
+    "items": [
+      {
+        "item_code": "SUP-SYRINGE-5ML",
+        "qty": 1,
+        "uom": "Nos"
+      },
+      {
+        "item_code": "SUP-GAUZE-4X4",
+        "qty": 5,
+        "uom": "Nos"
+      }
+    ]
+  },
+  {
+    "doctype": "Clinical Procedure Template",
+    "template": "IV Cannulation",
+    "description": "Insertion of intravenous cannula for fluid and medication administration.",
+    "medical_department": "Emergency Medicine",
+    "rate": 500,
+    "is_billable": 1,
+    "consume_stock": 1,
+    "items": [
+      {
+        "item_code": "SUP-IVSET-ADULT",
+        "qty": 1,
+        "uom": "Nos"
+      }
+    ]
+  },
+  {
+    "doctype": "Clinical Procedure Template",
+    "template": "ECG Recording",
+    "description": "12-lead electrocardiogram recording and interpretation.",
+    "medical_department": "Internal Medicine",
+    "rate": 600,
+    "is_billable": 1,
+    "consume_stock": 0
+  }
+]

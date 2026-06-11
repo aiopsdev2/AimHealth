@@ -1,0 +1,42 @@
+[
+  {
+    "doctype": "Warehouse",
+    "name": "AimHealth General Hospital - AGH",
+    "warehouse_name": "AimHealth General Hospital",
+    "company": "AimHealth General Hospital",
+    "is_group": 1,
+    "parent_warehouse": ""
+  },
+  {
+    "doctype": "Warehouse",
+    "warehouse_name": "Pharmacy Warehouse",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "parent_warehouse": "AimHealth General Hospital - AGH",
+    "warehouse_type": "Store"
+  },
+  {
+    "doctype": "Warehouse",
+    "warehouse_name": "Central Supply",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "parent_warehouse": "AimHealth General Hospital - AGH",
+    "warehouse_type": "Store"
+  },
+  {
+    "doctype": "Warehouse",
+    "warehouse_name": "Laboratory Store",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "parent_warehouse": "AimHealth General Hospital - AGH",
+    "warehouse_type": "Store"
+  },
+  {
+    "doctype": "Warehouse",
+    "warehouse_name": "Blood Bank Store",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "parent_warehouse": "AimHealth General Hospital - AGH",
+    "warehouse_type": "Store"
+  }
+]

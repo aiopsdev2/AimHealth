@@ -1,0 +1,122 @@
+{
+  "doctype": "Workspace",
+  "name": "AimHealth Physician Console",
+  "module": "AimHealth Plus",
+  "label": "Physician Console",
+  "title": "Physician Console",
+  "icon": "stethoscope",
+  "category": "Modules",
+  "is_default": 0,
+  "for_user": "",
+  "restrict_to_domain": "",
+  "roles": [
+    { "role": "AimHealth Physician" }
+  ],
+  "shortcuts": [
+    {
+      "label": "New Encounter",
+      "type": "DocType",
+      "link_to": "Patient Encounter",
+      "icon": "file-text",
+      "color": "#0F4C81",
+      "doc_view": "New"
+    },
+    {
+      "label": "My Patients",
+      "type": "DocType",
+      "link_to": "Patient",
+      "icon": "users",
+      "color": "#3B82F6",
+      "doc_view": "List"
+    },
+    {
+      "label": "Lab Results",
+      "type": "DocType",
+      "link_to": "Lab Test",
+      "icon": "flask",
+      "color": "#10B981",
+      "doc_view": "List"
+    },
+    {
+      "label": "Inpatient Census",
+      "type": "DocType",
+      "link_to": "Inpatient Record",
+      "icon": "hospital",
+      "color": "#F59E0B",
+      "doc_view": "List"
+    }
+  ],
+  "number_cards": [
+    {
+      "label": "OPD Seen Today",
+      "type": "Document Count",
+      "document_type": "Patient Encounter",
+      "filters_json": "{\"encounter_date\": [\"=\", \"Today\"], \"docstatus\": 1}",
+      "color": "#0F4C81"
+    },
+    {
+      "label": "Inpatients Under Care",
+      "type": "Document Count",
+      "document_type": "Inpatient Record",
+      "filters_json": "{\"status\": \"Admitted\"}",
+      "color": "#F59E0B"
+    },
+    {
+      "label": "Pending Lab Orders",
+      "type": "Document Count",
+      "document_type": "Lab Test",
+      "filters_json": "{\"docstatus\": 0}",
+      "color": "#EF4444"
+    }
+  ],
+  "links": [
+    {
+      "type": "DocType",
+      "label": "Patient Encounter",
+      "link_to": "Patient Encounter",
+      "link_type": "DocType"
+    },
+    {
+      "type": "DocType",
+      "label": "Patient",
+      "link_to": "Patient",
+      "link_type": "DocType"
+    },
+    {
+      "type": "DocType",
+      "label": "Vital Signs",
+      "link_to": "Vital Signs",
+      "link_type": "DocType"
+    },
+    {
+      "type": "DocType",
+      "label": "Lab Test",
+      "link_to": "Lab Test",
+      "link_type": "DocType"
+    },
+    {
+      "type": "DocType",
+      "label": "Clinical Procedure",
+      "link_to": "Clinical Procedure",
+      "link_type": "DocType"
+    },
+    {
+      "type": "DocType",
+      "label": "Inpatient Record",
+      "link_to": "Inpatient Record",
+      "link_type": "DocType"
+    },
+    {
+      "type": "DocType",
+      "label": "Patient Appointment",
+      "link_to": "Patient Appointment",
+      "link_type": "DocType"
+    },
+    {
+      "type": "DocType",
+      "label": "Patient Medical Record",
+      "link_to": "Patient Medical Record",
+      "link_type": "DocType"
+    }
+  ]
+}

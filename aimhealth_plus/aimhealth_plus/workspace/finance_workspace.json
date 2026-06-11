@@ -1,0 +1,116 @@
+{
+  "doctype": "Workspace",
+  "name": "AimHealth Finance Hub",
+  "module": "AimHealth Plus",
+  "label": "Finance Hub",
+  "title": "Finance Hub",
+  "icon": "currency",
+  "category": "Modules",
+  "is_default": 0,
+  "for_user": "",
+  "restrict_to_domain": "",
+  "roles": [
+    { "role": "AimHealth Finance" }
+  ],
+  "shortcuts": [
+    {
+      "label": "Unpaid Invoices",
+      "type": "DocType",
+      "link_to": "Sales Invoice",
+      "icon": "file-text",
+      "color": "#EF4444",
+      "doc_view": "List",
+      "filters_json": "{\"status\": \"Unpaid\"}"
+    },
+    {
+      "label": "New Payment",
+      "type": "DocType",
+      "link_to": "Payment Entry",
+      "icon": "credit-card",
+      "color": "#10B981",
+      "doc_view": "New"
+    },
+    {
+      "label": "Accounts Receivable",
+      "type": "Report",
+      "link_to": "Accounts Receivable",
+      "icon": "bar-chart-2",
+      "color": "#0F4C81"
+    },
+    {
+      "label": "Patient Billing",
+      "type": "DocType",
+      "link_to": "Patient",
+      "icon": "user",
+      "color": "#3B82F6",
+      "doc_view": "List"
+    }
+  ],
+  "number_cards": [
+    {
+      "label": "Invoices Today",
+      "type": "Document Count",
+      "document_type": "Sales Invoice",
+      "filters_json": "{\"posting_date\": [\"=\", \"Today\"]}",
+      "color": "#0F4C81"
+    },
+    {
+      "label": "Payments Received Today",
+      "type": "Document Count",
+      "document_type": "Payment Entry",
+      "filters_json": "{\"posting_date\": [\"=\", \"Today\"], \"docstatus\": 1}",
+      "color": "#10B981"
+    },
+    {
+      "label": "Overdue Invoices",
+      "type": "Document Count",
+      "document_type": "Sales Invoice",
+      "filters_json": "{\"status\": \"Overdue\"}",
+      "color": "#EF4444"
+    }
+  ],
+  "links": [
+    {
+      "type": "DocType",
+      "label": "Sales Invoice",
+      "link_to": "Sales Invoice",
+      "link_type": "DocType"
+    },
+    {
+      "type": "DocType",
+      "label": "Payment Entry",
+      "link_to": "Payment Entry",
+      "link_type": "DocType"
+    },
+    {
+      "type": "DocType",
+      "label": "Journal Entry",
+      "link_to": "Journal Entry",
+      "link_type": "DocType"
+    },
+    {
+      "type": "Report",
+      "label": "Accounts Receivable",
+      "link_to": "Accounts Receivable",
+      "link_type": "Report"
+    },
+    {
+      "type": "Report",
+      "label": "General Ledger",
+      "link_to": "General Ledger",
+      "link_type": "Report"
+    },
+    {
+      "type": "Report",
+      "label": "Trial Balance",
+      "link_to": "Trial Balance",
+      "link_type": "Report"
+    },
+    {
+      "type": "DocType",
+      "label": "Patient (Read-only)",
+      "link_to": "Patient",
+      "link_type": "DocType"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+# ──────────────────────────────
+# AimHealth+ Git Ignore
+# ──────────────────────────────
+
+# Environment
+.env
+*.env.local
+
+# Docker
+frappe_docker/
+docker-compose.override.yml
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Node
+node_modules/
+package-lock.json
+yarn.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Frappe
+sites/
+*.pyc

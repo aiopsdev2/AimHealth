@@ -1,0 +1,80 @@
+[
+  {
+    "doctype": "Cost Center",
+    "name": "AimHealth General Hospital - AGH",
+    "cost_center_name": "AimHealth General Hospital",
+    "company": "AimHealth General Hospital",
+    "is_group": 1,
+    "parent_cost_center": ""
+  },
+  {
+    "doctype": "Cost Center",
+    "cost_center_name": "OPD - Outpatient",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "parent_cost_center": "AimHealth General Hospital - AGH"
+  },
+  {
+    "doctype": "Cost Center",
+    "cost_center_name": "IPD - Inpatient",
+    "company": "AimHealth General Hospital",
+    "is_group": 1,
+    "parent_cost_center": "AimHealth General Hospital - AGH"
+  },
+  {
+    "doctype": "Cost Center",
+    "cost_center_name": "General Ward",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "parent_cost_center": "IPD - Inpatient - AGH"
+  },
+  {
+    "doctype": "Cost Center",
+    "cost_center_name": "Private Room",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "parent_cost_center": "IPD - Inpatient - AGH"
+  },
+  {
+    "doctype": "Cost Center",
+    "cost_center_name": "ICU",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "parent_cost_center": "IPD - Inpatient - AGH"
+  },
+  {
+    "doctype": "Cost Center",
+    "cost_center_name": "Emergency",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "parent_cost_center": "AimHealth General Hospital - AGH"
+  },
+  {
+    "doctype": "Cost Center",
+    "cost_center_name": "Laboratory",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "parent_cost_center": "AimHealth General Hospital - AGH"
+  },
+  {
+    "doctype": "Cost Center",
+    "cost_center_name": "Pharmacy",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "parent_cost_center": "AimHealth General Hospital - AGH"
+  },
+  {
+    "doctype": "Cost Center",
+    "cost_center_name": "Radiology",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "parent_cost_center": "AimHealth General Hospital - AGH"
+  },
+  {
+    "doctype": "Cost Center",
+    "cost_center_name": "Administration",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "parent_cost_center": "AimHealth General Hospital - AGH"
+  }
+]

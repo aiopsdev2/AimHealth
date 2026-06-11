@@ -1,0 +1,47 @@
+[
+  {
+    "doctype": "Medical Department",
+    "department": "Emergency Medicine",
+    "is_billable": 1
+  },
+  {
+    "doctype": "Medical Department",
+    "department": "Outpatient Department",
+    "is_billable": 1
+  },
+  {
+    "doctype": "Medical Department",
+    "department": "General Surgery",
+    "is_billable": 1
+  },
+  {
+    "doctype": "Medical Department",
+    "department": "Obstetrics and Gynecology",
+    "is_billable": 1
+  },
+  {
+    "doctype": "Medical Department",
+    "department": "Pediatrics",
+    "is_billable": 1
+  },
+  {
+    "doctype": "Medical Department",
+    "department": "Internal Medicine",
+    "is_billable": 1
+  },
+  {
+    "doctype": "Medical Department",
+    "department": "Laboratory",
+    "is_billable": 1
+  },
+  {
+    "doctype": "Medical Department",
+    "department": "Pharmacy",
+    "is_billable": 0
+  },
+  {
+    "doctype": "Medical Department",
+    "department": "Radiology",
+    "is_billable": 1
+  }
+]

@@ -1,0 +1,259 @@
+{
+  "chart_of_accounts": {
+    "country": "Philippines",
+    "company": "AimHealth General Hospital",
+    "tree": {
+      "Assets": {
+        "root_type": "Asset",
+        "is_group": 1,
+        "children": {
+          "Current Assets": {
+            "is_group": 1,
+            "children": {
+              "Cash and Cash Equivalents": {
+                "account_type": "Cash",
+                "is_group": 0
+              },
+              "Bank Accounts": {
+                "account_type": "Bank",
+                "is_group": 1,
+                "children": {
+                  "BDO Savings Account": { "account_type": "Bank", "is_group": 0 },
+                  "BPI Checking Account": { "account_type": "Bank", "is_group": 0 }
+                }
+              },
+              "Accounts Receivable - Patients": {
+                "account_type": "Receivable",
+                "is_group": 0
+              },
+              "Accounts Receivable - PhilHealth": {
+                "account_type": "Receivable",
+                "is_group": 0
+              },
+              "Accounts Receivable - HMO": {
+                "account_type": "Receivable",
+                "is_group": 0
+              },
+              "Inventory - Pharmacy": {
+                "account_type": "Stock",
+                "is_group": 0
+              },
+              "Inventory - Medical Supplies": {
+                "account_type": "Stock",
+                "is_group": 0
+              },
+              "Inventory - Laboratory Reagents": {
+                "account_type": "Stock",
+                "is_group": 0
+              },
+              "Prepaid Expenses": {
+                "is_group": 0
+              },
+              "Advances to Employees": {
+                "is_group": 0
+              }
+            }
+          },
+          "Non-Current Assets": {
+            "is_group": 1,
+            "children": {
+              "Medical Equipment": {
+                "account_type": "Fixed Asset",
+                "is_group": 0
+              },
+              "Hospital Building": {
+                "account_type": "Fixed Asset",
+                "is_group": 0
+              },
+              "IT Infrastructure": {
+                "account_type": "Fixed Asset",
+                "is_group": 0
+              },
+              "Furniture and Fixtures": {
+                "account_type": "Fixed Asset",
+                "is_group": 0
+              },
+              "Accumulated Depreciation": {
+                "account_type": "Accumulated Depreciation",
+                "is_group": 0
+              }
+            }
+          }
+        }
+      },
+      "Liabilities": {
+        "root_type": "Liability",
+        "is_group": 1,
+        "children": {
+          "Current Liabilities": {
+            "is_group": 1,
+            "children": {
+              "Accounts Payable": {
+                "account_type": "Payable",
+                "is_group": 0
+              },
+              "Accrued Expenses": {
+                "is_group": 0
+              },
+              "Withholding Tax Payable": {
+                "is_group": 0
+              },
+              "VAT Payable": {
+                "is_group": 0
+              },
+              "PhilHealth Payable": {
+                "is_group": 0
+              },
+              "SSS Payable": {
+                "is_group": 0
+              },
+              "Pag-IBIG Payable": {
+                "is_group": 0
+              },
+              "Salaries Payable": {
+                "is_group": 0
+              }
+            }
+          },
+          "Non-Current Liabilities": {
+            "is_group": 1,
+            "children": {
+              "Long-term Loans": {
+                "is_group": 0
+              }
+            }
+          }
+        }
+      },
+      "Equity": {
+        "root_type": "Equity",
+        "is_group": 1,
+        "children": {
+          "Capital Stock": {
+            "is_group": 0
+          },
+          "Additional Paid-in Capital": {
+            "is_group": 0
+          },
+          "Retained Earnings": {
+            "is_group": 0
+          }
+        }
+      },
+      "Income": {
+        "root_type": "Income",
+        "is_group": 1,
+        "children": {
+          "Service Revenue": {
+            "is_group": 1,
+            "children": {
+              "Consultation Fees": {
+                "account_type": "Income Account",
+                "is_group": 0
+              },
+              "Laboratory Fees": {
+                "account_type": "Income Account",
+                "is_group": 0
+              },
+              "Procedure Fees": {
+                "account_type": "Income Account",
+                "is_group": 0
+              },
+              "Room and Board Revenue": {
+                "account_type": "Income Account",
+                "is_group": 0
+              },
+              "Emergency Room Fees": {
+                "account_type": "Income Account",
+                "is_group": 0
+              }
+            }
+          },
+          "Pharmacy Sales": {
+            "account_type": "Income Account",
+            "is_group": 0
+          },
+          "Other Income": {
+            "is_group": 1,
+            "children": {
+              "Interest Income": {
+                "is_group": 0
+              },
+              "Miscellaneous Income": {
+                "is_group": 0
+              }
+            }
+          }
+        }
+      },
+      "Expenses": {
+        "root_type": "Expense",
+        "is_group": 1,
+        "children": {
+          "Cost of Services": {
+            "is_group": 1,
+            "children": {
+              "Medical Supplies Consumed": {
+                "account_type": "Cost of Goods Sold",
+                "is_group": 0
+              },
+              "Laboratory Reagents Consumed": {
+                "account_type": "Cost of Goods Sold",
+                "is_group": 0
+              },
+              "Pharmacy Cost of Goods Sold": {
+                "account_type": "Cost of Goods Sold",
+                "is_group": 0
+              }
+            }
+          },
+          "Operating Expenses": {
+            "is_group": 1,
+            "children": {
+              "Salaries and Wages": {
+                "account_type": "Expense Account",
+                "is_group": 0
+              },
+              "Employee Benefits": {
+                "account_type": "Expense Account",
+                "is_group": 0
+              },
+              "Professional Fees": {
+                "account_type": "Expense Account",
+                "is_group": 0
+              },
+              "Utilities": {
+                "account_type": "Expense Account",
+                "is_group": 0
+              },
+              "Rent": {
+                "account_type": "Expense Account",
+                "is_group": 0
+              },
+              "Repairs and Maintenance": {
+                "account_type": "Expense Account",
+                "is_group": 0
+              },
+              "Insurance": {
+                "account_type": "Expense Account",
+                "is_group": 0
+              },
+              "Depreciation": {
+                "account_type": "Depreciation",
+                "is_group": 0
+              },
+              "Office Supplies": {
+                "account_type": "Expense Account",
+                "is_group": 0
+              },
+              "Miscellaneous Expenses": {
+                "account_type": "Expense Account",
+                "is_group": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

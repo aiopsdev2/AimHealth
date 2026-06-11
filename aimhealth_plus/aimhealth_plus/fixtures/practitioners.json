@@ -1,0 +1,85 @@
+[
+  {
+    "doctype": "Healthcare Practitioner",
+    "practitioner_name": "Dr. Maria Santos",
+    "first_name": "Maria",
+    "last_name": "Santos",
+    "gender": "Female",
+    "department": "Internal Medicine",
+    "designation": "Attending Physician",
+    "op_consulting_charge": 500,
+    "inpatient_visit_charge": 300,
+    "mobile_phone": "+63 917 111 0001",
+    "status": "Active"
+  },
+  {
+    "doctype": "Healthcare Practitioner",
+    "practitioner_name": "Dr. Jose Reyes",
+    "first_name": "Jose",
+    "last_name": "Reyes",
+    "gender": "Male",
+    "department": "General Surgery",
+    "designation": "Surgeon",
+    "op_consulting_charge": 700,
+    "inpatient_visit_charge": 500,
+    "mobile_phone": "+63 917 111 0002",
+    "status": "Active"
+  },
+  {
+    "doctype": "Healthcare Practitioner",
+    "practitioner_name": "Dr. Ana Cruz",
+    "first_name": "Ana",
+    "last_name": "Cruz",
+    "gender": "Female",
+    "department": "Pediatrics",
+    "designation": "Attending Physician",
+    "op_consulting_charge": 500,
+    "inpatient_visit_charge": 300,
+    "mobile_phone": "+63 917 111 0003",
+    "status": "Active"
+  },
+  {
+    "doctype": "Healthcare Practitioner",
+    "practitioner_name": "Nurse Liza Bautista",
+    "first_name": "Liza",
+    "last_name": "Bautista",
+    "gender": "Female",
+    "department": "Emergency Medicine",
+    "designation": "Triage Nurse",
+    "mobile_phone": "+63 917 111 0004",
+    "status": "Active"
+  },
+  {
+    "doctype": "Healthcare Practitioner",
+    "practitioner_name": "Nurse Ramon Garcia",
+    "first_name": "Ramon",
+    "last_name": "Garcia",
+    "gender": "Male",
+    "department": "Outpatient Department",
+    "designation": "Ward Nurse",
+    "mobile_phone": "+63 917 111 0005",
+    "status": "Active"
+  },
+  {
+    "doctype": "Healthcare Practitioner",
+    "practitioner_name": "Tech. Carlo Mendoza",
+    "first_name": "Carlo",
+    "last_name": "Mendoza",
+    "gender": "Male",
+    "department": "Laboratory",
+    "designation": "Medical Technologist",
+    "mobile_phone": "+63 917 111 0006",
+    "status": "Active"
+  },
+  {
+    "doctype": "Healthcare Practitioner",
+    "practitioner_name": "RPh. Elena Tan",
+    "first_name": "Elena",
+    "last_name": "Tan",
+    "gender": "Female",
+    "department": "Pharmacy",
+    "designation": "Registered Pharmacist",
+    "mobile_phone": "+63 917 111 0007",
+    "status": "Active"
+  }
+]

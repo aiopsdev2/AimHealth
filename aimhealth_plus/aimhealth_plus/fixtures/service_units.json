@@ -1,0 +1,238 @@
+[
+  {
+    "doctype": "Healthcare Service Unit Type",
+    "service_unit_type": "OPD Room",
+    "allow_appointments": 1,
+    "inpatient_occupancy": 0,
+    "is_billable": 0
+  },
+  {
+    "doctype": "Healthcare Service Unit Type",
+    "service_unit_type": "Emergency Bay",
+    "allow_appointments": 0,
+    "inpatient_occupancy": 0,
+    "is_billable": 1
+  },
+  {
+    "doctype": "Healthcare Service Unit Type",
+    "service_unit_type": "General Ward Bed",
+    "allow_appointments": 0,
+    "inpatient_occupancy": 1,
+    "is_billable": 1,
+    "rate": 800
+  },
+  {
+    "doctype": "Healthcare Service Unit Type",
+    "service_unit_type": "Private Room Bed",
+    "allow_appointments": 0,
+    "inpatient_occupancy": 1,
+    "is_billable": 1,
+    "rate": 3500
+  },
+  {
+    "doctype": "Healthcare Service Unit Type",
+    "service_unit_type": "ICU Bed",
+    "allow_appointments": 0,
+    "inpatient_occupancy": 1,
+    "is_billable": 1,
+    "rate": 8000
+  },
+  {
+    "doctype": "Healthcare Service Unit Type",
+    "service_unit_type": "Laboratory Station",
+    "allow_appointments": 0,
+    "inpatient_occupancy": 0,
+    "is_billable": 0
+  },
+  {
+    "doctype": "Healthcare Service Unit Type",
+    "service_unit_type": "Pharmacy Counter",
+    "allow_appointments": 0,
+    "inpatient_occupancy": 0,
+    "is_billable": 0
+  },
+
+  {
+    "doctype": "Healthcare Service Unit",
+    "healthcare_service_unit_name": "Hospital",
+    "company": "AimHealth General Hospital",
+    "is_group": 1
+  },
+
+  {
+    "doctype": "Healthcare Service Unit",
+    "healthcare_service_unit_name": "OPD Wing",
+    "company": "AimHealth General Hospital",
+    "is_group": 1,
+    "parent_healthcare_service_unit": "Hospital"
+  },
+  {
+    "doctype": "Healthcare Service Unit",
+    "healthcare_service_unit_name": "OPD Room 1",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "service_unit_type": "OPD Room",
+    "parent_healthcare_service_unit": "OPD Wing"
+  },
+  {
+    "doctype": "Healthcare Service Unit",
+    "healthcare_service_unit_name": "OPD Room 2",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "service_unit_type": "OPD Room",
+    "parent_healthcare_service_unit": "OPD Wing"
+  },
+  {
+    "doctype": "Healthcare Service Unit",
+    "healthcare_service_unit_name": "OPD Room 3",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "service_unit_type": "OPD Room",
+    "parent_healthcare_service_unit": "OPD Wing"
+  },
+
+  {
+    "doctype": "Healthcare Service Unit",
+    "healthcare_service_unit_name": "Emergency Room",
+    "company": "AimHealth General Hospital",
+    "is_group": 1,
+    "parent_healthcare_service_unit": "Hospital"
+  },
+  {
+    "doctype": "Healthcare Service Unit",
+    "healthcare_service_unit_name": "ER Bay 1",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "service_unit_type": "Emergency Bay",
+    "parent_healthcare_service_unit": "Emergency Room"
+  },
+  {
+    "doctype": "Healthcare Service Unit",
+    "healthcare_service_unit_name": "ER Bay 2",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "service_unit_type": "Emergency Bay",
+    "parent_healthcare_service_unit": "Emergency Room"
+  },
+
+  {
+    "doctype": "Healthcare Service Unit",
+    "healthcare_service_unit_name": "General Ward",
+    "company": "AimHealth General Hospital",
+    "is_group": 1,
+    "parent_healthcare_service_unit": "Hospital"
+  },
+  {
+    "doctype": "Healthcare Service Unit",
+    "healthcare_service_unit_name": "Bed GW-001",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "service_unit_type": "General Ward Bed",
+    "parent_healthcare_service_unit": "General Ward"
+  },
+  {
+    "doctype": "Healthcare Service Unit",
+    "healthcare_service_unit_name": "Bed GW-002",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "service_unit_type": "General Ward Bed",
+    "parent_healthcare_service_unit": "General Ward"
+  },
+  {
+    "doctype": "Healthcare Service Unit",
+    "healthcare_service_unit_name": "Bed GW-003",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "service_unit_type": "General Ward Bed",
+    "parent_healthcare_service_unit": "General Ward"
+  },
+  {
+    "doctype": "Healthcare Service Unit",
+    "healthcare_service_unit_name": "Bed GW-004",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "service_unit_type": "General Ward Bed",
+    "parent_healthcare_service_unit": "General Ward"
+  },
+  {
+    "doctype": "Healthcare Service Unit",
+    "healthcare_service_unit_name": "Bed GW-005",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "service_unit_type": "General Ward Bed",
+    "parent_healthcare_service_unit": "General Ward"
+  },
+
+  {
+    "doctype": "Healthcare Service Unit",
+    "healthcare_service_unit_name": "Private Rooms",
+    "company": "AimHealth General Hospital",
+    "is_group": 1,
+    "parent_healthcare_service_unit": "Hospital"
+  },
+  {
+    "doctype": "Healthcare Service Unit",
+    "healthcare_service_unit_name": "Bed PR-001",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "service_unit_type": "Private Room Bed",
+    "parent_healthcare_service_unit": "Private Rooms"
+  },
+  {
+    "doctype": "Healthcare Service Unit",
+    "healthcare_service_unit_name": "Bed PR-002",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "service_unit_type": "Private Room Bed",
+    "parent_healthcare_service_unit": "Private Rooms"
+  },
+  {
+    "doctype": "Healthcare Service Unit",
+    "healthcare_service_unit_name": "Bed PR-003",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "service_unit_type": "Private Room Bed",
+    "parent_healthcare_service_unit": "Private Rooms"
+  },
+
+  {
+    "doctype": "Healthcare Service Unit",
+    "healthcare_service_unit_name": "ICU",
+    "company": "AimHealth General Hospital",
+    "is_group": 1,
+    "parent_healthcare_service_unit": "Hospital"
+  },
+  {
+    "doctype": "Healthcare Service Unit",
+    "healthcare_service_unit_name": "Bed ICU-001",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "service_unit_type": "ICU Bed",
+    "parent_healthcare_service_unit": "ICU"
+  },
+  {
+    "doctype": "Healthcare Service Unit",
+    "healthcare_service_unit_name": "Bed ICU-002",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "service_unit_type": "ICU Bed",
+    "parent_healthcare_service_unit": "ICU"
+  },
+
+  {
+    "doctype": "Healthcare Service Unit",
+    "healthcare_service_unit_name": "Laboratory Wing",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "service_unit_type": "Laboratory Station",
+    "parent_healthcare_service_unit": "Hospital"
+  },
+  {
+    "doctype": "Healthcare Service Unit",
+    "healthcare_service_unit_name": "Pharmacy Window",
+    "company": "AimHealth General Hospital",
+    "is_group": 0,
+    "service_unit_type": "Pharmacy Counter",
+    "parent_healthcare_service_unit": "Hospital"
+  }
+]
